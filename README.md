@@ -1,2 +1,5 @@
-# codeaibc-soha29-new-project-2
-New project by Soha Zehra
+# New project
+
+Built by **Soha Zehra** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/soha29/new-project-2/

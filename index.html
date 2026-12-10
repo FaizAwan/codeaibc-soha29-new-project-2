@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limitless — AI Sorcerer Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-on">
+  <!-- Animated void background -->
+  <div class="void-bg" id="voidBg" aria-hidden="true">
+    <div class="glow-ring ring-1"></div>
+    <div class="glow-ring ring-2"></div>
+    <div class="glow-ring ring-3"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <div class="app">
+    <!-- LEFT SIDEBAR: chat history -->
+    <aside class="sidebar glass" id="sidebar">
+      <div class="sidebar-top">
+        <button class="btn primary full" id="newChatBtn">+ New Chat</button>
+        <button class="icon-btn" id="collapseSidebarBtn" title="Toggle sidebar">☰</button>
+      </div>
+      <div class="sidebar-label">Recent chats</div>
+      <ul class="chat-list" id="chatList"></ul>
+    </aside>
+
+    <main class="main">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">∞</span>
+          <span>Limitless</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="toggleBgBtn" title="Toggle animated background">✦</button>
+          <button class="icon-btn" id="toggleDashBtn" title="Show / hide dashboard">▦</button>
+          <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+          <button class="btn ghost" id="authBtn">Log In / Sign Up</button>
+        </div>
+      </header>
+
+      <!-- HOME DASHBOARD -->
+      <section class="dashboard" id="dashboard">
+        <div class="dash-row">
+          <div class="card glass clock-card">
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="date" id="date"></div>
+          </div>
+          <form class="card glass search-card" id="searchForm">
+            <input type="text" id="searchInput" placeholder="Search the web…" autocomplete="off" />
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+        </div>
+
+        <div class="dash-row">
+          <div class="card glass links-card">
+            <div class="card-head">
+              <span>Quick Links</span>
+              <button class="btn small ghost" id="editLinksBtn">Edit</button>
+            </div>
+            <div class="links-grid" id="linksGrid"></div>
+            <form class="link-form hidden" id="linkForm">
+              <input type="text" id="linkName" placeholder="Name" required />
+              <input type="url" id="linkUrl" placeholder="https://…" required />
+              <button class="btn small primary" type="submit">Add</button>
+            </form>
+          </div>
+
+          <div class="card glass focus-card">
+            <div class="card-head"><span>Focus Timer</span></div>
+            <div class="timer" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button class="btn small primary" id="timerStart">Start</button>
+              <button class="btn small ghost" id="timerReset">Reset</button>
+            </div>
+            <div class="timer-mode">
+              <label><input type="number" id="focusMinutes" min="1" max="120" value="25" /> min focus</label>
+            </div>
+          </div>
+
+          <div class="card glass todo-card">
+            <div class="card-head"><span>To-Do</span></div>
+            <form id="todoForm" class="todo-form">
+              <input type="text" id="todoInput" placeholder="Add a task…" autocomplete="off" />
+              <button class="btn small primary" type="submit">Add</button>
+            </form>
+            <ul class="todo-list" id="todoList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="chat-area">
+        <div class="messages" id="messages"></div>
+        <form class="composer glass" id="composer">
+          <button type="button" class="icon-btn mic" id="micBtn" title="Speak to him">🎤</button>
+          <textarea id="chatInput" rows="1" placeholder="Ask anything… (try: add task buy snacks, start timer 10, save note ...)"></textarea>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- RIGHT: companion card -->
+    <aside class="companion glass" id="companionCard">
+      <div class="companion-head">
+        <span class="mood-label" id="moodLabel">idle</span>
+      </div>
+      <div class="avatar-stage mood-idle" id="avatarStage">
+        <div class="aura"></div>
+        <div class="avatar-wrap">
+          <svg class="avatar-svg" id="avatarSvg" viewBox="0 0 200 240" aria-label="Sorcerer avatar">
+            <defs>
+              <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#6366f1" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#312e81" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="100" cy="225" rx="60" ry="8" fill="#0b1030" opacity="0.6"/>
+            <!-- robe -->
+            <path d="M40 232 Q48 150 70 136 L130 136 Q152 150 160 232 Z" fill="#1e1b4b"/>
+            <path d="M92 136 L100 170 L108 136 Z" fill="#312e81"/>
+            <!-- neck -->
+            <rect x="92" y="118" width="16" height="22" rx="6" fill="#f5d0b5"/>
+            <!-- head -->
+            <ellipse cx="100" cy="90" rx="44" ry="48" fill="#fde2cc"/>
+            <!-- white hair -->
+            <path d="M52 84 Q54 30 100 28 Q146 30 148 84 Q140 52 100 50 Q62 52 52 84 Z" fill="#f8fafc"/>
+            <path d="M58 70 Q40 62 46 40 Q62 48 66 66 Z" fill="#f1f5f9"/>
+            <path d="M142 70 Q160 62 154 40 Q138 48 134 66 Z" fill="#f1f5f9"/>
+            <path d="M100 30 Q92 56 104 70 Q96 44 104 30 Z" fill="#e2e8f0"/>
+            <!-- blindfold / visor band -->
+            <rect x="54" y="78" width="92" height="20" rx="8" fill="#0f172a" opacity="0.92"/>
+            <rect x="54" y="78" width="92" height="20" rx="8" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0.8"/>
+            <!-- glowing eyes behind visor -->
+            <g class="eyes">
+              <ellipse cx="80" cy="88" rx="7" ry="3" fill="#67e8f9" class="eye"/>
+              <ellipse cx="120" cy="88" rx="7" ry="3" fill="#67e8f9" class="eye"/>
+            </g>
+            <!-- smirk -->
+            <path class="mouth" d="M86 120 Q100 128 116 116" fill="none" stroke="#9f1239" stroke-width="3" stroke-linecap="round"/>
+            <!-- energy rings -->
+            <circle cx="100" cy="90" r="78" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4 6" class="energy-ring"/>
+            <!-- sparkles (happy) -->
+            <g class="sparkles">
+              <path d="M30 60 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 z" fill="#fde047"/>
+              <path d="M168 110 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 z" fill="#67e8f9"/>
+            </g>
+          </svg>
+          <img id="customAvatar" class="custom-avatar hidden" alt="Custom avatar" />
+        </div>
+        <div class="soundwave" id="soundwave">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <label class="btn small ghost upload-btn">
+        Upload Custom Avatar
+        <input type="file" accept="image/*" id="avatarUpload" hidden />
+      </label>
+      <button class="btn small ghost" id="resetAvatarBtn">Use default</button>
+      <div class="voice-controls">
+        <label class="toggle-row">
+          <input type="checkbox" id="voiceReply" /> Voice Reply
+        </label>
+        <label>Pitch <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1" /></label>
+        <label>Speed <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" /></label>
+      </div>
+    </aside>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal hidden" id="authModal">
+    <div class="modal-box glass">
+      <button class="close-x" data-close="authModal">✕</button>
+      <h2 id="authTitle">Log In</h2>
+      <form id="authForm">
+        <input type="text" id="authUser" placeholder="Username" required autocomplete="username" />
+        <input type="password" id="authPass" placeholder="Password" autocomplete="current-password" />
+        <p class="error hidden" id="authError"></p>
+        <button class="btn primary full" type="submit" id="authSubmit">Log In</button>
+      </form>
+      <div class="auth-switch">
+        <a href="#" id="authSwitch">Need an account? Sign Up</a>
+      </div>
+      <div class="divider">or</div>
+      <button class="btn ghost full" id="guestBtn">Continue as Guest</button>
+      <button class="btn ghost full" id="googleBtn">Continue with Google (demo)</button>
+      <button class="btn ghost full hidden" id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-box glass">
+      <button class="close-x" data-close="settingsModal">✕</button>
+      <h2>Settings</h2>
+      <label>Language
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="jp">Japanese</option>
+          <option value="mixed">Bilingual EN + JP</option>
+        </select>
+      </label>
+      <label class="toggle-row"><input type="checkbox" id="bgToggle" checked /> Animated void background</label>
+      <label>Display name <input type="text" id="displayName" placeholder="Your name" /></label>
+      <button class="btn primary full" id="saveSettings">Save</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/personality.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
